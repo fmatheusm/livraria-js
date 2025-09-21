@@ -1,4 +1,15 @@
 import express from 'express';
+import connectDatabase from './config/dbConnect.js';
+
+const connection = await connectDatabase();
+
+connection.on('error', error => {
+    console.log('Erro de conexão', error);
+})
+
+connection.once('open', () => {
+    console.log('Conexão com o banco feita com sucesso');
+})
 
 const app = express();
 app.use(express.json());
